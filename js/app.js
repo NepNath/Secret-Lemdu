@@ -84,8 +84,8 @@ els.form.addEventListener("submit", async (ev) => {
   try {
     await chargement;
     if (etatDonnees !== "ok") {
-      // Le message d'information explique déjà la situation.
-      els.info.hidden = false;
+      // Message répété près du bouton : sinon le clic semble sans effet.
+      montrer(els.erreur, els.info.textContent);
       return;
     }
     const resultat = await tryLogin(data, id, mdp);
