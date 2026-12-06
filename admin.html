@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2f3e4c">
+  <title>Administration — Tirage d'hiver</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body class="admin">
+  <div class="decor" aria-hidden="true">
+    <img class="decor__paysage" src="img/paysage.svg" alt="">
+    <div class="decor__brume decor__brume--1"></div>
+    <div class="decor__brume decor__brume--2"></div>
+  </div>
+
+  <main class="page">
+    <header class="entete">
+      <p class="surtitre">Tirage d'hiver</p>
+      <h1 class="titre titre--petit">Administration</h1>
+      <p id="etat-publication" class="sous-titre">Chargement du dernier tirage…</p>
+    </header>
+
+    <!-- 1. Participants -->
+    <section class="carte" aria-labelledby="titre-participants">
+      <h2 id="titre-participants"><span class="etape">1</span> Participants</h2>
+      <p class="aide">
+        Chaque prénom donne un identifiant (minuscules, sans accents).
+        Au moins 3 participants. Toute modification impose un nouveau tirage complet.
+      </p>
+      <ul id="liste-participants" class="participants"></ul>
+      <div class="ajout">
+        <label for="nouveau-prenom">Ajouter un participant</label>
+        <div class="ajout__ligne">
+          <input id="nouveau-prenom" type="text" autocomplete="off" maxlength="40" placeholder="Prénom">
+          <button id="bouton-ajouter" type="button" class="bouton bouton--secondaire">Ajouter</button>
+        </div>
+      </div>
+      <p id="message-participants" class="message" role="status" hidden></p>
+    </section>
+
+    <!-- 2. Import facultatif -->
+    <section class="carte" aria-labelledby="titre-import">
+      <h2 id="titre-import"><span class="etape">2</span> Mots de passe existants <span class="facultatif">(facultatif)</span></h2>
+      <p class="aide">
+        Importez l'ancien <code>identifiants.txt</code> pour que chacun garde son mot de passe.
+        Seuls les nouveaux participants en recevront un. Sans import, tous les mots de passe sont régénérés.
+      </p>
+      <label class="bouton bouton--secondaire bouton--fichier" for="fichier-import">Choisir identifiants.txt</label>
+      <input id="fichier-import" class="visuellement-cache" type="file" accept=".txt,text/plain">
+      <p id="message-import" class="message" role="status" hidden></p>
+      <button id="bouton-retirer-import" type="button" class="bouton bouton--sobre" hidden>Retirer l'import</button>
+    </section>
+
+    <!-- 3. Tirage -->
+    <section class="carte" aria-labelledby="titre-tirage">
+      <h2 id="titre-tirage"><span class="etape">3</span> Tirage</h2>
+      <p class="aide">
+        Tire au sort qui offre à qui, puis chiffre chaque résultat avec le mot de passe de la personne,
+        directement dans ce navigateur. Personne, pas même vous, ne voit les affectations.
+      </p>
+      <button id="bouton-tirage" type="button" class="bouton bouton--principal">Réinitialiser le tirage</button>
+      <div id="progression" class="progression" hidden>
+        <div class="progression__barre"><div id="progression-remplissage" class="progression__remplissage"></div></div>
+        <p id="progression-texte" class="progression__texte" aria-live="polite"></p>
+      </div>
+      <p id="message-tirage" class="message" role="status" hidden></p>
+    </section>
+
+    <!-- 4. Téléchargement -->
+    <section class="carte" aria-labelledby="titre-telechargement">
+      <h2 id="titre-telechargement"><span class="etape">4</span> Identifiants</h2>
+      <p class="aide">
+        Téléchargez <code>identifiants.txt</code> et gardez-le en lieu sûr : c'est la seule copie des mots de passe.
+        Ne l'ajoutez jamais au dépôt. La publication n'est possible qu'après ce téléchargement.
+      </p>
+      <button id="bouton-telecharger" type="button" class="bouton bouton--principal" disabled>Télécharger identifiants.txt</button>
+      <p id="message-telechargement" class="message" role="status" hidden></p>
+    </section>
+
+    <!-- 5. Publication -->
+    <section class="carte" aria-labelledby="titre-publication">
+      <h2 id="titre-publication"><span class="etape">5</span> Publication</h2>
+      <p class="aide">
+        Envoie le fichier chiffré <code>data/tirage.json</code> sur GitHub. Le token n'est jamais enregistré :
+        il faut le saisir à chaque publication.
+      </p>
+      <fieldset id="champs-publication" class="publication" disabled>
+        <div class="publication__depot">
+          <div>
+            <label for="depot-proprietaire">Propriétaire</label>
+            <input id="depot-proprietaire" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </div>
+          <div>
+            <label for="depot-nom">Dépôt</label>
+            <input id="depot-nom" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </div>
+        </div>
+        <label for="depot-branche">Branche <span class="facultatif">(vide = branche par défaut)</span></label>
+        <input id="depot-branche" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="main">
+
+        <label for="token">Token GitHub (fine-grained)</label>
+        <input id="token" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+
+        <button id="bouton-publier" type="button" class="bouton bouton--principal">Publier le tirage</button>
+      </fieldset>
+      <p id="message-publication" class="message" role="status" hidden></p>
+    </section>
+
+    <p class="retour"><a href="./">← Retour au site</a></p>
+  </main>
+</body>
+</html>

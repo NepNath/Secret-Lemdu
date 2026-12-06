@@ -1,0 +1,9 @@
+# Identifiants en clair : ne JAMAIS les commiter.
+identifiants.txt
+identifiants*.txt
+**/identifiants.txt
+
+# Divers
+.DS_Store
+Thumbs.db
+node_modules/
