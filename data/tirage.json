@@ -1,0 +1,81 @@
+{
+  "format": "tirage-hiver",
+  "version": 1,
+  "createdAt": "2026-12-06T00:21:35.354Z",
+  "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 600000
+  },
+  "cipher": {
+    "name": "AES-GCM",
+    "length": 256
+  },
+  "participants": [
+    {
+      "name": "Stephane",
+      "id": "stephane"
+    },
+    {
+      "name": "Laurence",
+      "id": "laurence"
+    },
+    {
+      "name": "Matthieu",
+      "id": "matthieu"
+    },
+    {
+      "name": "Ayrine",
+      "id": "ayrine"
+    },
+    {
+      "name": "Clément",
+      "id": "clement"
+    },
+    {
+      "name": "Anna",
+      "id": "anna"
+    },
+    {
+      "name": "Nathan",
+      "id": "nathan"
+    }
+  ],
+  "entries": {
+    "stephane": {
+      "salt": "kHkpknPOvYEfh7q7ihny+g==",
+      "iv": "nl8NUsfonoge27zG",
+      "ct": "mh/nWHzFkTM6hpIu7B5CoCtroV2rJEMENyHCxsbryLSPxN6ZJZYLI4wNjf6v4bSQaPRSOU+tjcw0ie5zqHBW+an/bHx51ZX/H43rTr9RoqaRpdr9mLC/ee2e9WH+UR9bDzeWhwrX5N7onlXKdVahzOwj/TJzKMC/jk4RxjUSROt4daHzum9olH7nOcJF+dOz"
+    },
+    "laurence": {
+      "salt": "FOp5UCX3UXHi06BcKd48MA==",
+      "iv": "9wp0VYEy29Rz3u4X",
+      "ct": "U0UK8kD2uti9xw38qCJ8qiNVWahWu/7iqQdeMSzfPcqbnZXkqjmhwwkRN1rZNHjggOM5CTHMGi/s9muP0peSB0k4wrWs1iLD91dUHV86gmAVhrZ17HTvMR8xMY+d3kgAFE1w0RayvCFnXVPj1tZiOxOpFJOb4e9z/OGb/DYPke+gYlmOwnzhpxNWTYfVoGPx"
+    },
+    "matthieu": {
+      "salt": "HLQxJCP2uEew3akzHzhV7g==",
+      "iv": "UhKZNJFt+KC5AmUs",
+      "ct": "McDSTHVUCr8u0web+ivzANtk+CH6t+2xk559QkKJSGbXnCx3zUZLWvBMcoSegkT1JmXNDDRmrXOsveKgFgZVnwZxDR4pnKldUK9XuKDncq4NU8R6Udn5MB1XfPShO97K+bue/jBTSwusAbIPh0aJg6a7M1nDKDwYZeel7EFc7l+V44wl6b9i5idvVlfWl5zd"
+    },
+    "ayrine": {
+      "salt": "bantZoYhDhEdZfWrOuzl2Q==",
+      "iv": "k6fBf/sw3v/EETmM",
+      "ct": "8kJFYyCtkOND8aA3/NcTSvsTtYkM5LYhq00tW8L4o5+4tz0w72sivDnhjrEtEcQ13ZnqZL8Bjs9hhO03BzbnSngjwnkRo42T98GkasPBn3Huv6pclg8eMHLWcPeQKusyA/7qEfyHxGSIMjJ8SV5s2subbsGKs/sfVSWkGG1wY1k/Q0GMsZHpYspcAvSCESFQ"
+    },
+    "clement": {
+      "salt": "3lXWyl2CQyNhe1ziadR02A==",
+      "iv": "vg9JtxyB1h9ZfB3R",
+      "ct": "UgEYWcu9s9j45n8EFQyTCt3Kq07w/cwZZzxVCBkQP9LnzK7CNVscDf04cr4Gb605GkM/Kxihq8nkD5z8olX6iue0quC4VsgsUgWvNtxEmmrR5XU9/DUGt4E1DB5wTyCRH/BRAG2BBHhM8N79T5rddF4147IDpaxYEJG+iF9BYMsrTJpndre/vz3q4aCAiPIw"
+    },
+    "anna": {
+      "salt": "2xUeI1rtE060RrA/uzfVKQ==",
+      "iv": "OxFJ8+rTahHqaAIg",
+      "ct": "8Wx43/XdvX+nlCOfiD4rcnutB8j6+wonSCyMsBxIIG3ONo3rAx4IgH/RodrSkc3GXMBeHR2PkPggrTWqMk/e9NBrI/FR6BeZfTGbjegBMDpGaw+KnopGdZw9SBf1LlF0AWsiOhVLnDhsq/ACiN37pk71wrAtTpP/M+pWxrg5burg9fYJtD05ZDv3IKZd9qif"
+    },
+    "nathan": {
+      "salt": "xFSw+eQKl3Qv9+4hONY8Lw==",
+      "iv": "woddJlLF5WuBKPqU",
+      "ct": "2e08R2lilI2Qeqc4tB9YOJ4MLj4Bgikat+Ebg7I3Be6/DHonKRY5jxibm+Hw5S4jKKjcv6CCNvoNfMHaQ9Ph74QA4quchO/lhznJZwO231SgJuWI32QjabH+87wpelp+1gohI/qFQH27p7RYf06VgpCZUjv77vTSNYSvyYge0wcIir1WRUNLmzwSTX+1IAp7"
+    }
+  }
+}
